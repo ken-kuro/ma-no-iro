@@ -14,11 +14,13 @@
 #   ma-switch uninstall    macOS: remove that
 #   ma-switch watch        Linux: wait for appearance changes (for a service)
 #
-# It only touches an app where both flavor files are already installed, and it
-# writes only the active file. No settings are edited.
+# The flavors are read from this repository's ports/ directory, so the app
+# lists one theme, not three. It only touches an app whose themes directory
+# exists, and it writes only the active file. No settings are edited.
 #
 # POSIX sh, for macOS and Linux. Windows has ma-switch.ps1. See README.md.
 
+PORTS="$(cd "$(dirname "$0")/../ports" 2>/dev/null && pwd -P)"
 LABEL=ma-no-iro.switch
 AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
 PORTAL="--session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop"
@@ -42,13 +44,14 @@ system_mode() {
     esac
 }
 
-# one <app> <themes dir> <extension> <mode> <dry>
+# one <app> <port> <themes dir> <extension> <mode> <dry>
 one() {
-    app=$1 dir=$2 ext=$3 mode=$4 dry=$5
-    light="$dir/ma-no-iro-byakuroku$ext"
-    dark="$dir/ma-no-iro-kuromurasaki$ext"
-    # Leave an app alone unless both flavors are installed.
-    [ -f "$light" ] && [ -f "$dark" ] || return 0
+    app=$1 port=$2 dir=$3 ext=$4 mode=$5 dry=$6
+    light="$PORTS/$port/themes/ma-no-iro-byakuroku$ext"
+    dark="$PORTS/$port/themes/ma-no-iro-kuromurasaki$ext"
+    # Leave an app alone unless it has a themes directory.
+    [ -d "$dir" ] || return 0
+    [ -f "$light" ] && [ -f "$dark" ] || { echo "ma-switch: no $port flavors in $PORTS" >&2; return 0; }
     if [ "$mode" = dark ]; then src=$dark flavor=kuromurasaki; else src=$light flavor=byakuroku; fi
     active="$dir/ma-no-iro$ext"
     tmp="$active.tmp"
@@ -71,16 +74,16 @@ one() {
     fi
 }
 
-# To add an app, add a line here: its theme directory and file extension.
+# To add an app, add a line here: its port, theme directory and file extension.
 switch() {
     for dir in "$HOME"/.claude*/themes; do
-        one "Claude Code" "$dir" .json "$1" "$2"
+        one "Claude Code" claude-code "$dir" .json "$1" "$2"
     done
     case "$CLAUDE_CONFIG_DIR" in
     ""|"$HOME"/.claude*) ;;
-    *) one "Claude Code" "$CLAUDE_CONFIG_DIR/themes" .json "$1" "$2" ;;
+    *) one "Claude Code" claude-code "$CLAUDE_CONFIG_DIR/themes" .json "$1" "$2" ;;
     esac
-    one "Codex CLI" "${CODEX_HOME:-$HOME/.codex}/themes" .tmTheme "$1" "$2"
+    one "Codex CLI" codex "${CODEX_HOME:-$HOME/.codex}/themes" .tmTheme "$1" "$2"
 }
 
 install() {
