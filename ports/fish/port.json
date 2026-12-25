@@ -2,6 +2,7 @@
   "name": "fish",
   "target": "fish",
   "homepage": "https://fishshell.com",
+  "category": "terminal",
   "install": "Copy themes/ma-no-iro.theme to ~/.config/fish/themes/ and add fish_config theme choose ma-no-iro to config.fish. Needs fish 4.3 or later.",
   "outputs": [
     {"template": "templates/ma-no-iro.theme.j2", "path": "themes/ma-no-iro.theme", "each": "once"}

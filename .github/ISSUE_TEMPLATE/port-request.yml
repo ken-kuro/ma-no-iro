@@ -1,0 +1,47 @@
+name: Port request
+description: Ask for Ma no Iro in an app that has no port yet.
+title: "Port request: "
+labels: ["port request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The list of ports grows by request. Check [the current ports](https://github.com/ken-kuro/ma-no-iro/tree/main/ports) first, and search open issues in case someone has already asked.
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: Name and a link to its site or repository.
+      placeholder: "Kitty, https://sw.kovidgoyal.net/kitty/"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of app is it?
+      options:
+        - Editor or IDE
+        - Terminal or shell
+        - Coding agent
+        - Command-line tool
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: theming
+    attributes:
+      label: How does it take a theme?
+      description: Where its theme files live, a link to its theming documentation, or an existing theme to copy the format from. Leave blank if you do not know.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and version
+      description: The operating system and app version you would use it on.
+      placeholder: "macOS 15, Kitty 0.40"
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can test the port in the app and send screenshots of both flavors.
+        - label: I would like to build it myself with the guide in CONTRIBUTING.md.

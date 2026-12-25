@@ -2,6 +2,7 @@
   "name": "Zed",
   "target": "zed",
   "homepage": "https://zed.dev",
+  "category": "editor",
   "install": "Copy themes/ma-no-iro.json to ~/.config/zed/themes/ and pick Ma no Iro Kuromurasaki or Ma no Iro Byakuroku with the theme selector.",
   "outputs": [
     {"template": "templates/ma-no-iro.json.j2", "path": "themes/ma-no-iro.json", "each": "once"}

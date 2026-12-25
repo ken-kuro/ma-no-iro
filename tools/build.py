@@ -14,6 +14,9 @@ templates. No port types a colour; this file is what keeps that true.
     python3 tools/build.py --check      fail if any generated file is stale
     python3 tools/build.py --list       list the ports and their outputs
 
+A full build also writes docs/ports.html, the ports page of the website, and
+the ports table in README.md, both from the port.json files.
+
 Needs Jinja2 and nothing else: `pip install jinja2`, or run it with
 `uv run tools/build.py`, which reads the dependency from the header above.
 
@@ -23,6 +26,8 @@ A port is a directory with a port.json:
       "name": "Ghostty",                 display name of the target
       "target": "ghostty",               must equal the directory name
       "homepage": "https://ghostty.org",
+      "category": "terminal",            editor, terminal, agent or app
+      "also": ["Rex"],                   optional: other apps the same files serve
       "install": "One sentence on how to install it.",
       "outputs": [
         {"template": "templates/theme.j2", "path": "themes/{id}", "each": "flavor"}
@@ -68,6 +73,18 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PALETTE = os.path.join(ROOT, "palette.json")
 PORTS = os.path.join(ROOT, "ports")
+TEMPLATES = os.path.join(ROOT, "tools", "templates")
+README = os.path.join(ROOT, "README.md")
+PORTS_PAGE = os.path.join(ROOT, "docs", "ports.html")
+REPO = "https://github.com/ken-kuro/ma-no-iro"
+
+# The groups the ports page and the README list ports under, in order.
+CATEGORIES = [
+    ("editor", "Editors"),
+    ("terminal", "Terminals and shells"),
+    ("agent", "Coding agents"),
+    ("app", "Other apps"),
+]
 
 # "#" followed by exactly 3, 4, 6 or 8 hex digits, and nothing word-like after.
 HEX_RE = re.compile(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![0-9a-zA-Z_])")
@@ -226,9 +243,14 @@ def read_manifest(target):
         raise BuildError("ports/%s has no port.json" % target)
     with open(path, encoding="utf-8") as f:
         manifest = json.load(f)
-    for field in ("name", "target", "homepage", "install", "outputs"):
+    for field in ("name", "target", "homepage", "category", "install", "outputs"):
         if field not in manifest:
             raise BuildError("ports/%s/port.json is missing '%s'" % (target, field))
+    if manifest["category"] not in dict(CATEGORIES):
+        raise BuildError(
+            "ports/%s/port.json: category must be one of %s"
+            % (target, ", ".join(k for k, _ in CATEGORIES))
+        )
     if manifest["target"] != target:
         raise BuildError(
             "ports/%s/port.json says target '%s'" % (target, manifest["target"])
@@ -282,6 +304,41 @@ def render_port(target, meta, flavors):
     return rendered
 
 
+def replace_region(text, name, body, path):
+    """Replace what sits between <!-- name:start --> and <!-- name:end -->."""
+    start, end = "<!-- %s:start -->" % name, "<!-- %s:end -->" % name
+    if start not in text or end not in text:
+        raise BuildError("%s has no %s ... %s region" % (os.path.relpath(path, ROOT), start, end))
+    head, rest = text.split(start, 1)
+    _, tail = rest.split(end, 1)
+    return head + start + "\n" + body.strip("\n") + "\n" + end + tail
+
+
+def render_site(meta, flavors):
+    """The ports page and the ports table in the README, from every port.json.
+    Rendered only on a full build, so the list is always the whole list."""
+    groups = []
+    for key, title in CATEGORIES:
+        ports = [m for m in (read_manifest(t)[1] for t in all_targets()) if m["category"] == key]
+        if ports:
+            groups.append({"key": key, "title": title, "ports": sorted(ports, key=lambda m: m["name"].lower())})
+    env = make_env(TEMPLATES)
+    context = {"palette": meta, "flavors": flavors, "groups": groups, "repo": REPO}
+    page = env.get_template("ports.html.j2").render(**context)
+    table = env.get_template("ports.md.j2").render(**context)
+    with open(README, encoding="utf-8") as f:
+        readme = replace_region(f.read(), "ports", table, README)
+    return {PORTS_PAGE: page, README: readme}
+
+
+def scan_file(path, ok, bad):
+    with open(path, encoding="utf-8") as f:
+        for n, line in enumerate(f.read().splitlines(), 1):
+            for found in HEX_RE.findall(line):
+                if found.lower() not in ok:
+                    bad.append("%s:%d: %s" % (os.path.relpath(path, ROOT), n, found))
+
+
 def scan_outputs(targets, ok):
     """Fail on any hex colour under ports/<target>/ that the palette does not hold."""
     bad = []
@@ -331,6 +388,8 @@ def main():
         rendered = {}
         for target in targets:
             rendered.update(render_port(target, meta, flavors))
+        site = render_site(meta, flavors) if not args else {}
+        rendered.update(site)
 
         if "--list" in flags:
             for target in targets:
@@ -363,6 +422,11 @@ def main():
                     f.write(text)
 
         scan_outputs(targets, allowed_hex(flavors))
+        if PORTS_PAGE in site:
+            bad = []
+            scan_file(PORTS_PAGE, allowed_hex(flavors), bad)
+            if bad:
+                raise BuildError("hex colours that are not in palette.json:\n  " + "\n  ".join(bad))
     except BuildError as e:
         sys.exit("build failed: %s" % e)
 

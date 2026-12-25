@@ -1,0 +1,10 @@
+{% for group in groups %}
+**{{ group.title }}**
+
+| Port | Also covers | Install |
+| --- | --- | --- |
+{% for p in group.ports %}
+| [{{ p.name }}](ports/{{ p.target }}/) | {{ p.also | join(", ") if p.also is defined else "" }} | [steps](ports/{{ p.target }}/INSTALL.md) |
+{% endfor %}
+
+{% endfor %}

@@ -2,6 +2,7 @@
   "name": "opencode",
   "target": "opencode",
   "homepage": "https://opencode.ai",
+  "category": "agent",
   "install": "Copy themes/ma-no-iro.json to ~/.config/opencode/themes/ and set the theme name to ma-no-iro with mode system in ~/.config/opencode/cli.json. Needs opencode 2.",
   "outputs": [
     {"template": "templates/ma-no-iro.json.j2", "path": "themes/ma-no-iro.json", "each": "once"}

@@ -2,6 +2,7 @@
   "name": "Insomnia",
   "target": "insomnia",
   "homepage": "https://insomnia.rest",
+  "category": "app",
   "install": "Copy this directory to ~/Library/Application Support/Insomnia/plugins/insomnia-plugin-ma-no-iro, restart Insomnia and pick a flavor in Preferences, Themes.",
   "outputs": [
     {"template": "templates/package.json.j2", "path": "package.json", "each": "once"},

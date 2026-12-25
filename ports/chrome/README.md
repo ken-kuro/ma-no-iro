@@ -1,6 +1,6 @@
 # Ma no Iro for Google Chrome
 
-間の色 Ma no Iro for [Google Chrome](https://www.google.com/chrome/), in both flavors: 黒紫 Kuromurasaki (night) and 白緑 Byakuroku (day). The same themes load in Brave, Edge, Vivaldi and Arc.
+間の色 Ma no Iro for [Google Chrome](https://www.google.com/chrome/), in both flavors: 黒紫 Kuromurasaki (night) and 白緑 Byakuroku (day). The same themes load in other Chromium browsers such as Brave and Edge.
 
 Each flavor is its own directory holding one `manifest.json`, generated from `palette.json` by `tools/build.py`. Do not edit them; edit `templates/manifest.json.j2` and rebuild.
 

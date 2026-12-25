@@ -28,3 +28,7 @@ Needs Ghostty 1.2.0 or later.
 To confirm Ghostty sees the themes, run `ghostty +list-themes` and look for the two `ma-no-iro` names.
 
 A colour set in your own config (`background`, `palette` and so on) overrides the theme. Remove those lines if the flavor does not look right.
+
+## Rex
+
+Rex reads Ghostty theme files. In Rex, open Settings, Theme, choose **Import**, and pick `themes/ma-no-iro-kuromurasaki` and then `themes/ma-no-iro-byakuroku`. Set the first as the dark theme and the second as the light theme.

@@ -2,6 +2,8 @@
   "name": "Visual Studio Code",
   "target": "vscode",
   "homepage": "https://code.visualstudio.com",
+  "category": "editor",
+  "also": ["Cursor", "VSCodium"],
   "install": "Install the Ma no Iro extension, then pick Ma no Iro Kuromurasaki or Ma no Iro Byakuroku with Preferences: Color Theme. Also works in Cursor and VSCodium.",
   "outputs": [
     {"template": "templates/package.json.j2", "path": "package.json", "each": "once"},
