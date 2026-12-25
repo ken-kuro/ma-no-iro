@@ -17,3 +17,7 @@
    ```
 
 Use the flavor that matches your terminal's background.
+
+## Following light and dark
+
+Codex uses one theme at a time. [`ma-switch`](../../switch/README.md) keeps a third theme, `ma-no-iro`, in step with the system appearance; Codex reads it at the next launch.

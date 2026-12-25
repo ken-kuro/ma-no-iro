@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 _site/
+# Chrome writes this beside an unpacked theme's manifest
+Cached Theme.pak

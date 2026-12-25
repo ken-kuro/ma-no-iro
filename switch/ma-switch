@@ -1,0 +1,141 @@
+#!/bin/sh
+# ma-switch: keep Ma no Iro (間の色) in step with the system's light and dark.
+#
+# Some apps take one fixed theme and cannot follow the system appearance. For
+# each of them ma-switch keeps one extra theme file, the "active" one, and
+# overwrites it with Byakuroku (day) or Kuromurasaki (night). You pick that
+# theme in the app once; after that only the file changes.
+#
+#   ma-switch              follow the system appearance
+#   ma-switch light        Byakuroku
+#   ma-switch dark         Kuromurasaki
+#   ma-switch status       show what it would touch, change nothing
+#   ma-switch install      macOS: run on every appearance change (launchd)
+#   ma-switch uninstall    macOS: remove that
+#   ma-switch watch        Linux: wait for appearance changes (for a service)
+#
+# It only touches an app where both flavor files are already installed, and it
+# writes only the active file. No settings are edited.
+#
+# POSIX sh, for macOS and Linux. Windows has ma-switch.ps1. See README.md.
+
+LABEL=ma-no-iro.switch
+AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
+PORTAL="--session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop"
+
+# The system appearance: prints light or dark. Light when it cannot tell.
+system_mode() {
+    case "$(uname -s)" in
+    Darwin)
+        case "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" in
+        *Dark*) echo dark ;; *) echo light ;;
+        esac
+        return ;;
+    esac
+    # Linux and other desktops: the settings portal first (1 means dark).
+    out=$(gdbus call $PORTAL --method org.freedesktop.portal.Settings.Read \
+        org.freedesktop.appearance color-scheme 2>/dev/null) ||
+    out=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) ||
+    out=$(darkman get 2>/dev/null)
+    case "$out" in
+    *"uint32 1"*|*dark*) echo dark ;; *) echo light ;;
+    esac
+}
+
+# one <app> <themes dir> <extension> <mode> <dry>
+one() {
+    app=$1 dir=$2 ext=$3 mode=$4 dry=$5
+    light="$dir/ma-no-iro-byakuroku$ext"
+    dark="$dir/ma-no-iro-kuromurasaki$ext"
+    # Leave an app alone unless both flavors are installed.
+    [ -f "$light" ] && [ -f "$dark" ] || return 0
+    if [ "$mode" = dark ]; then src=$dark flavor=kuromurasaki; else src=$light flavor=byakuroku; fi
+    active="$dir/ma-no-iro$ext"
+    tmp="$active.tmp"
+    if [ "$app" = "Claude Code" ]; then
+        # The display name tells the active theme apart in /theme.
+        sed 's/"name": "Ma no Iro [A-Za-z]*"/"name": "Ma no Iro"/' "$src" >"$tmp"
+    else
+        cp "$src" "$tmp"
+    fi
+    if cmp -s "$tmp" "$active"; then
+        rm -f "$tmp"
+        [ -z "$dry" ] || printf '%-12s %s  is %s\n' "$app" "$active" "$flavor"
+    elif [ -n "$dry" ]; then
+        rm -f "$tmp"
+        printf '%-12s %s  would become %s\n' "$app" "$active" "$flavor"
+    else
+        # Renamed into place in one step, so a watching app never reads half a file.
+        mv -f "$tmp" "$active"
+        printf '%-12s %s -> %s\n' "$app" "$active" "$flavor"
+    fi
+}
+
+# To add an app, add a line here: its theme directory and file extension.
+switch() {
+    for dir in "$HOME"/.claude*/themes; do
+        one "Claude Code" "$dir" .json "$1" "$2"
+    done
+    case "$CLAUDE_CONFIG_DIR" in
+    ""|"$HOME"/.claude*) ;;
+    *) one "Claude Code" "$CLAUDE_CONFIG_DIR/themes" .json "$1" "$2" ;;
+    esac
+    one "Codex CLI" "${CODEX_HOME:-$HOME/.codex}/themes" .tmTheme "$1" "$2"
+}
+
+install() {
+    [ "$(uname -s)" = Darwin ] || { echo "ma-switch install is for macOS. See README.md for Linux." >&2; exit 1; }
+    me="$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")"
+    mkdir -p "$(dirname "$AGENT")"
+    cat >"$AGENT" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/sh</string><string>$me</string></array>
+  <key>WatchPaths</key>
+  <array><string>$HOME/Library/Preferences/.GlobalPreferences.plist</string></array>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>
+PLIST
+    launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null
+    launchctl bootstrap "gui/$(id -u)" "$AGENT" || exit 1
+    echo "installed $AGENT"
+    echo "it runs $me"
+    echo "keep that file where it is, or run install again after moving it"
+}
+
+uninstall() {
+    launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null
+    rm -f "$AGENT"
+    echo "removed $AGENT"
+}
+
+# Linux: the settings portal announces appearance changes on D-Bus. This waits
+# for them, asleep in between, and switches on each one.
+watch() {
+    command -v gdbus >/dev/null || { echo "ma-switch watch needs gdbus (part of GLib)." >&2; exit 1; }
+    switch "$(system_mode)"
+    gdbus monitor $PORTAL | while read -r line; do
+        case "$line" in
+        *SettingChanged*color-scheme*) switch "$(system_mode)" ;;
+        esac
+    done
+}
+
+case "${1:-auto}" in
+auto) switch "$(system_mode)" ;;
+light|dark) switch "$1" ;;
+status)
+    mode=$(system_mode)
+    echo "system appearance: $mode"
+    switch "$mode" dry ;;
+install) install ;;
+uninstall) uninstall ;;
+watch) watch ;;
+-h|--help|help) sed -n '2,/^$/s/^# \{0,1\}//p' "$0" ;;
+*) echo "usage: ma-switch [light|dark|status|install|uninstall|watch]" >&2; exit 2 ;;
+esac

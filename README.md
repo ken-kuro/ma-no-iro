@@ -75,6 +75,8 @@ A port applies Ma no Iro to one app. Every port ships both flavors and is genera
 | [Insomnia](ports/insomnia/) |  | [steps](ports/insomnia/INSTALL.md) |
 <!-- ports:end -->
 
+Most ports follow the system's light and dark by themselves. For the few apps that cannot, [`ma-switch`](switch/README.md) swaps the flavor when the system changes.
+
 These are the apps the author works in, so the list grows by request. If you use Ma no Iro and your app is missing, [request a port](https://github.com/ken-kuro/ma-no-iro/issues/new?template=port-request.yml), or build it with the guide in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Using the palette
