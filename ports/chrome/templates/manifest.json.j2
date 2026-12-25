@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "{{ flavor.name }}",
+  "description": "{{ palette.jp }} {{ palette.name }}, the {{ 'night' if flavor.appearance == 'dark' else 'day' }} flavor: eight colours in four complementary pairs around one grey.",
+  "version": "{{ palette.version }}",
+  "theme": {
+    "colors": {
+      "frame": {{ c.mantle.rgb_array }},
+      "frame_inactive": {{ c.mantle.rgb_array }},
+      "frame_incognito": {{ c.mantle.rgb_array }},
+      "frame_incognito_inactive": {{ c.mantle.rgb_array }},
+      "background_tab": {{ c.mantle.rgb_array }},
+      "background_tab_inactive": {{ c.mantle.rgb_array }},
+      "background_tab_incognito": {{ c.mantle.rgb_array }},
+      "background_tab_incognito_inactive": {{ c.mantle.rgb_array }},
+      "tab_background_text": {{ c.muted.rgb_array }},
+      "tab_background_text_inactive": {{ c.muted.rgb_array }},
+      "tab_background_text_incognito": {{ c.muted.rgb_array }},
+      "tab_background_text_incognito_inactive": {{ c.muted.rgb_array }},
+      "toolbar": {{ c.base.rgb_array }},
+      "toolbar_text": {{ c.text.rgb_array }},
+      "toolbar_button_icon": {{ c.subtle.rgb_array }},
+      "tab_text": {{ c.text.rgb_array }},
+      "bookmark_text": {{ c.subtle.rgb_array }},
+      "button_background": {{ c.mantle.rgb_array }},
+      "omnibox_background": {{ c.surface.rgb_array }},
+      "omnibox_text": {{ c.text.rgb_array }},
+      "ntp_background": {{ c.base.rgb_array }},
+      "ntp_text": {{ c.text.rgb_array }},
+      "ntp_link": {{ c.blue.rgb_array }},
+      "ntp_header": {{ c.overlay.rgb_array }}
+    }
+  }
+}

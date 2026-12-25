@@ -1,0 +1,51 @@
+{
+  "name": "ma-no-iro",
+  "displayName": "Ma no Iro",
+  "description": "間の色 Ma no Iro: eight colours in four complementary pairs around one grey. Two flavors, Kuromurasaki (night) and Byakuroku (day).",
+  "version": "0.4.1",
+  "publisher": "ma-no-iro",
+  "license": "MIT",
+  "homepage": "https://github.com/ken-kuro/ma-no-iro/tree/main/ports/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ken-kuro/ma-no-iro.git",
+    "directory": "ports/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ken-kuro/ma-no-iro/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "dark",
+    "light",
+    "ma-no-iro",
+    "accessible"
+  ],
+  "galleryBanner": {
+    "color": "#0e0e0e",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "ma-no-iro-kuromurasaki",
+        "label": "Ma no Iro Kuromurasaki",
+        "uiTheme": "vs-dark",
+        "path": "./themes/ma-no-iro-kuromurasaki-color-theme.json"
+      },
+      {
+        "id": "ma-no-iro-byakuroku",
+        "label": "Ma no Iro Byakuroku",
+        "uiTheme": "vs",
+        "path": "./themes/ma-no-iro-byakuroku-color-theme.json"
+      }
+    ]
+  }
+}

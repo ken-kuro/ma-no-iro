@@ -1,0 +1,31 @@
+name: Wrong colour in a port
+description: A port shows something in a colour the role map does not give it.
+title: "[port] "
+labels: ["port bug"]
+body:
+  - type: input
+    id: port
+    attributes:
+      label: Port and flavor
+      placeholder: "Neovim, Byakuroku"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and platform
+      placeholder: "Neovim 0.11, macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Which token or part of the interface, the colour you see, and the colour SPEC.md section 6 gives it. A file from samples/ that shows it helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here.

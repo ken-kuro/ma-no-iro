@@ -1,0 +1,11 @@
+{
+  "name": "Neovim",
+  "target": "nvim",
+  "homepage": "https://neovim.io",
+  "category": "editor",
+  "also": ["LazyVim"],
+  "install": "Add ports/nvim to the runtime path with your plugin manager, then run :colorscheme ma-no-iro. Needs Neovim 0.10 or later.",
+  "outputs": [
+    {"template": "templates/palette.lua.j2", "path": "lua/ma-no-iro/palette.lua", "each": "once"}
+  ]
+}

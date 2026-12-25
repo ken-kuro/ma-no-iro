@@ -1,0 +1,10 @@
+{
+  "name": "Codex CLI",
+  "target": "codex",
+  "homepage": "https://developers.openai.com/codex/",
+  "category": "agent",
+  "install": "Copy the two .tmTheme files in themes/ to ~/.codex/themes/ and pick a flavor with /theme.",
+  "outputs": [
+    {"template": "templates/theme.tmTheme.j2", "path": "themes/{id}.tmTheme", "each": "flavor"}
+  ]
+}

@@ -1,0 +1,5 @@
+templates/**
+port.json
+INSTALL.md
+RELEASE.md
+.vscodeignore

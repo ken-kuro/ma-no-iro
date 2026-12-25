@@ -1,0 +1,115 @@
+{% macro flat(colour) %}{ "100": "{{ colour }}", "200": "{{ colour }}", "300": "{{ colour }}", "400": "{{ colour }}", "500": "{{ colour }}", "600": "{{ colour }}", "700": "{{ colour }}", "800": "{{ colour }}", "900": "{{ colour }}" }{% endmacro %}
+{% macro hue(c) %}
+    "hue": {
+      "neutral": { "100": "{{ c.text }}", "200": "{{ c.subtle }}", "300": "{{ c.muted }}", "400": "{{ c.dim }}", "500": "{{ c.hl_high }}", "600": "{{ c.overlay }}", "700": "{{ c.surface }}", "800": "{{ c.mantle }}", "900": "{{ c.base }}" },
+      "accent": {{ flat(c.home) }},
+      "interactive": "$hue.accent",
+      "purple": {{ flat(c.keyword) }},
+      "blue": {{ flat(c.string) }},
+      "cyan": {{ flat(c.type) }},
+      "green": {{ flat(c.function) }}
+    }
+{%- endmacro %}
+{% macro tree(c) %}
+    "categorical": ["purple", "blue", "cyan", "green"],
+    "text": {
+      "base": "{{ c.text }}",
+      "muted": "{{ c.muted }}",
+      "faint": "{{ c.dim }}",
+      "selection": "{{ c.text }}",
+      "action": {
+        "primary": { "base": "{{ c.text }}", "$disabled": "{{ c.dim }}", "$focused": "{{ c.text }}", "$selected": "{{ c.home }}" },
+        "secondary": { "base": "{{ c.subtle }}", "$hovered": "{{ c.text }}", "$focused": "{{ c.home }}" },
+        "destructive": { "base": "{{ c.on_accent }}", "$disabled": "{{ c.dim }}" }
+      },
+      "formfield": { "base": "{{ c.text }}", "$hovered": "{{ c.home }}", "$focused": "{{ c.home }}", "$pressed": "{{ c.home }}", "$disabled": "{{ c.dim }}", "$selected": "{{ c.home }}" },
+      "feedback": {
+        "error": { "base": "{{ c.red }}" },
+        "warning": { "base": "{{ c.yellow_text }}" },
+        "success": { "base": "{{ c.function }}" },
+        "info": { "base": "{{ c.blue }}" }
+      }
+    },
+    "background": {
+      "base": "{{ c.base }}",
+      "selection": "{{ c.hl_high }}",
+      "raised": { "base": "{{ c.surface }}", "high": "{{ c.overlay }}", "max": "{{ c.hl_high }}" },
+      "action": {
+        "primary": { "base": "transparent", "$hovered": "{{ c.hl_med }}", "$focused": "{{ c.hl_high }}", "$selected": "transparent" },
+        "secondary": { "base": "transparent" },
+        "destructive": { "base": "{{ c.red }}" }
+      },
+      "formfield": { "base": "{{ c.base }}" },
+      "feedback": {
+        "error": { "base": "{{ c.error_bg }}" },
+        "warning": { "base": "{{ c.warning_bg }}" },
+        "success": { "base": "{{ c.diff_add }}" },
+        "info": { "base": "{{ c.info_bg }}" }
+      }
+    },
+    "border": { "base": "{{ c.overlay }}" },
+    "scrollbar": { "base": "{{ c.dim }}" },
+    "diff": {
+      "text": { "added": "{{ c.function }}", "removed": "{{ c.red }}", "context": "{{ c.muted }}", "hunkHeader": "{{ c.special }}" },
+      "background": { "added": "{{ c.diff_add }}", "removed": "{{ c.diff_delete }}", "context": "{{ c.base }}" },
+      "highlight": { "added": "{{ c.function }}", "removed": "{{ c.red }}" },
+      "lineNumber": {
+        "text": "{{ c.muted }}",
+        "background": { "added": "{{ c.diff_add }}", "removed": "{{ c.diff_delete }}" }
+      }
+    },
+    "find": {
+      "text": { "current": "{{ c.text }}" },
+      "background": { "match": "{{ c.search }}", "current": "{{ c.search_current }}" }
+    },
+    "syntax": {
+      "comment": "{{ c.muted }}",
+      "keyword": "{{ c.keyword }}",
+      "function": "{{ c.function }}",
+      "variable": "{{ c.text }}",
+      "string": "{{ c.string }}",
+      "number": "{{ c.special }}",
+      "type": "{{ c.type }}",
+      "operator": "{{ c.subtle }}",
+      "punctuation": "{{ c.subtle }}"
+    },
+    "markdown": {
+      "text": "{{ c.text }}",
+      "heading": "{{ c.keyword }}",
+      "link": "{{ c.muted }}",
+      "linkText": "{{ c.blue }}",
+      "code": "{{ c.string }}",
+      "blockQuote": "{{ c.subtle }}",
+      "emphasis": "{{ c.text }}",
+      "strong": "{{ c.text }}",
+      "horizontalRule": "{{ c.subtle }}",
+      "listItem": "{{ c.keyword }}",
+      "listEnumeration": "{{ c.keyword }}",
+      "image": "{{ c.muted }}",
+      "imageText": "{{ c.blue }}",
+      "codeBlock": "{{ c.text }}"
+    },
+    "@dialog": {
+      "background": {
+        "base": "{{ c.surface }}",
+        "action": {
+          "primary": { "$hovered": "{{ c.hl_high }}" },
+          "secondary": { "$hovered": "{{ c.hl_high }}" }
+        }
+      },
+      "@footer": { "text": { "muted": "{{ c.subtle }}" } }
+    }
+{%- endmacro %}
+{
+  "$schema": "https://opencode.ai/theme.json",
+  "base": {
+{{ tree(flavors[0].c) }}
+  },
+  "dark": {
+{{ hue(flavors[0].c) }}
+  },
+  "light": {
+{{ hue(flavors[1].c) }},
+{{ tree(flavors[1].c) }}
+  }
+}

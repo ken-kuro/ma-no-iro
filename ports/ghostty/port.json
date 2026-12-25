@@ -1,0 +1,11 @@
+{
+  "name": "Ghostty",
+  "target": "ghostty",
+  "homepage": "https://ghostty.org",
+  "category": "terminal",
+  "also": ["Rex"],
+  "install": "Copy the two files in themes/ to ~/.config/ghostty/themes/ and set theme = dark:ma-no-iro-kuromurasaki,light:ma-no-iro-byakuroku.",
+  "outputs": [
+    {"template": "templates/theme.j2", "path": "themes/{id}", "each": "flavor"}
+  ]
+}

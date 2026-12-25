@@ -40,7 +40,42 @@ Every explanation comes with its limits. The scenes are real physics told simply
 
 ## Ports
 
-Ports are in progress. See `SPEC.md` section 8 for what a port has to meet.
+A port applies Ma no Iro to one app. Every port ships both flavors and is generated from `palette.json`.
+
+<!-- ports:start -->
+**Editors**
+
+| Port | Also covers | Install |
+| --- | --- | --- |
+| [Neovim](ports/nvim/) | LazyVim | [steps](ports/nvim/INSTALL.md) |
+| [Visual Studio Code](ports/vscode/) | Cursor, VSCodium | [steps](ports/vscode/INSTALL.md) |
+| [Xcode](ports/xcode/) |  | [steps](ports/xcode/INSTALL.md) |
+| [Zed](ports/zed/) |  | [steps](ports/zed/INSTALL.md) |
+
+**Terminals and shells**
+
+| Port | Also covers | Install |
+| --- | --- | --- |
+| [fish](ports/fish/) |  | [steps](ports/fish/INSTALL.md) |
+| [Ghostty](ports/ghostty/) | Rex | [steps](ports/ghostty/INSTALL.md) |
+
+**Coding agents**
+
+| Port | Also covers | Install |
+| --- | --- | --- |
+| [Claude Code](ports/claude-code/) |  | [steps](ports/claude-code/INSTALL.md) |
+| [Codex CLI](ports/codex/) |  | [steps](ports/codex/INSTALL.md) |
+| [opencode](ports/opencode/) |  | [steps](ports/opencode/INSTALL.md) |
+
+**Other apps**
+
+| Port | Also covers | Install |
+| --- | --- | --- |
+| [Google Chrome](ports/chrome/) | Brave, Edge | [steps](ports/chrome/INSTALL.md) |
+| [Insomnia](ports/insomnia/) |  | [steps](ports/insomnia/INSTALL.md) |
+<!-- ports:end -->
+
+These are the apps the author works in, so the list grows by request. If you use Ma no Iro and your app is missing, [request a port](https://github.com/ken-kuro/ma-no-iro/issues/new?template=port-request.yml), or build it with the guide in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Using the palette
 
@@ -59,10 +94,11 @@ The script is plain Python with no dependencies.
 - `SPEC.md`: the specification. The idea, derivation, rules, palette, role map, accessibility policy, port requirements.
 - `docs/story.md`: the story, written for people rather than ports, with the limits of every claim.
 - `docs/showcase.html`: the story told scene by scene, with the palette in use.
+- `docs/ports.html`: the list of ports, generated from each port's `port.json`.
 
 ## Contributing
 
-Read `SPEC.md` before anything else. Never type a hex value by hand: ports are generated from `palette.json`, and `tools/derive.py --check` must pass.
+Read `SPEC.md` before anything else, then [CONTRIBUTING.md](CONTRIBUTING.md), which walks through adding a port. Never type a hex value by hand: ports are generated from `palette.json`, and `tools/derive.py --check` and `tools/build.py --check` must pass.
 
 ## Licence
 

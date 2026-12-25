@@ -1,0 +1,17 @@
+{
+  "name": "insomnia-plugin-ma-no-iro",
+  "version": "0.4.1",
+  "description": "間の色 Ma no Iro for Insomnia: Kuromurasaki (night) and Byakuroku (day).",
+  "license": "MIT",
+  "main": "main.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ken-kuro/ma-no-iro.git",
+    "directory": "ports/insomnia"
+  },
+  "insomnia": {
+    "name": "ma-no-iro",
+    "displayName": "Ma no Iro",
+    "description": "Eight colours in four complementary pairs around one grey. Two flavors."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Claude Code",
+  "target": "claude-code",
+  "homepage": "https://claude.com/claude-code",
+  "category": "agent",
+  "install": "Copy the two files in themes/ to ~/.claude/themes/ and pick a flavor with /theme.",
+  "outputs": [
+    {"template": "templates/theme.json.j2", "path": "themes/{id}.json", "each": "flavor"}
+  ]
+}
