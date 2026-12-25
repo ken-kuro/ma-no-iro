@@ -1,0 +1,9 @@
+{
+  "name": "Xcode",
+  "target": "xcode",
+  "homepage": "https://developer.apple.com/xcode/",
+  "install": "Copy the two .xccolortheme files in themes/ to ~/Library/Developer/Xcode/UserData/FontAndColorThemes/, restart Xcode and pick a flavor in Settings, Themes.",
+  "outputs": [
+    {"template": "templates/theme.xccolortheme.j2", "path": "themes/{name}.xccolortheme", "each": "flavor"}
+  ]
+}

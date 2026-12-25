@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Ma no Iro Kuromurasaki",
+  "description": "間の色 Ma no Iro, the night flavor: eight colours in four complementary pairs around one grey.",
+  "version": "0.4.1",
+  "theme": {
+    "colors": {
+      "frame": [14, 14, 14],
+      "frame_inactive": [14, 14, 14],
+      "frame_incognito": [14, 14, 14],
+      "frame_incognito_inactive": [14, 14, 14],
+      "background_tab": [14, 14, 14],
+      "background_tab_inactive": [14, 14, 14],
+      "background_tab_incognito": [14, 14, 14],
+      "background_tab_incognito_inactive": [14, 14, 14],
+      "tab_background_text": [137, 137, 137],
+      "tab_background_text_inactive": [137, 137, 137],
+      "tab_background_text_incognito": [137, 137, 137],
+      "tab_background_text_incognito_inactive": [137, 137, 137],
+      "toolbar": [20, 20, 20],
+      "toolbar_text": [228, 228, 228],
+      "toolbar_button_icon": [177, 177, 177],
+      "tab_text": [228, 228, 228],
+      "bookmark_text": [177, 177, 177],
+      "button_background": [14, 14, 14],
+      "omnibox_background": [28, 28, 28],
+      "omnibox_text": [228, 228, 228],
+      "ntp_background": [20, 20, 20],
+      "ntp_text": [228, 228, 228],
+      "ntp_link": [128, 161, 246],
+      "ntp_header": [38, 38, 38]
+    }
+  }
+}

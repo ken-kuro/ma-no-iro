@@ -48,6 +48,7 @@ What a template receives:
     A colour prints as "#rrggbb". It also has
       .hex      "#rrggbb"            .bare       "rrggbb"
       .rgb      "r, g, b"            .r .g .b    integers
+      .rgb_array "[r, g, b]"         .floats     "r g b 1", each 0 to 1 (Xcode)
       .hex8     the alpha.hex8 equivalent, "#rrggbbaa" (R10); an error if the
                 token has none        .bare8     the same without "#"
       .rgba     "r, g, b, a" of the alpha equivalent, a in 0..1
@@ -110,6 +111,14 @@ class Color(str):
     @property
     def rgb(self):
         return "%d, %d, %d" % (self.r, self.g, self.b)
+
+    @property
+    def rgb_array(self):
+        return "[%d, %d, %d]" % (self.r, self.g, self.b)
+
+    @property
+    def floats(self):
+        return "%.6f %.6f %.6f 1" % (self.r / 255, self.g / 255, self.b / 255)
 
     @property
     def hex8(self):

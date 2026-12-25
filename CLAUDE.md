@@ -57,7 +57,7 @@ docs/story.md           long-form explanation: the four exchanges
 docs/showcase.html      the story as a scene-by-scene page
 briefs/                 briefs for Claude Design and Claude Code
 design/                 the design system, built on palette.json (to be built)
-ports/<target>/         one directory per port: ghostty, nvim, vscode so far
+ports/<target>/         one directory per port; `python3 tools/build.py --list` shows them
 site/                   the website (to be built)
 ```
 

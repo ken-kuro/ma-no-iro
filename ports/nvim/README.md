@@ -11,7 +11,7 @@ Install: see [INSTALL.md](INSTALL.md).
 - **Syntax** (SPEC 6.1) three times over: the legacy groups (`Comment`, `Function`, ...), tree-sitter captures (`@keyword`, `@function`, `@variable.parameter`, ...) and LSP semantic tokens (`@lsp.type.*`). Semantic tokens refine a role and never move a token to another one.
 - **Markup, data and Markdown** (6.2, 6.3) through the `@tag.*` and `@markup.*` captures.
 - **Editor interface** (6.4), **diff** (6.5), **diagnostics and debugging** (6.6), and the 16 terminal colours for `:terminal` (6.7).
-- **Integrations:** gitsigns, telescope, nvim-cmp, blink.cmp, which-key, nvim-dap signs, and a lualine theme named `ma-no-iro`.
+- **Integrations:** gitsigns, telescope, nvim-cmp, blink.cmp, which-key, nvim-dap signs, and a lualine theme named `ma-no-iro`. For LazyVim: snacks (picker, explorer, dashboard, indent, notifier), bufferline, noice, flash, mini.icons, trouble, todo-comments, treesitter-context, and the lazy and mason windows.
 
 ## Where Neovim differs from the role map
 
@@ -21,6 +21,7 @@ Install: see [INSTALL.md](INSTALL.md).
 - **Markdown heading markers** (`muted`). The Markdown parser captures the `#` together with the heading, so the marker takes the heading's colour.
 - **Component tags** (`type`). Whether a capitalised JSX tag gets its own capture depends on the installed queries; where it does not, it is a tag, `keyword`.
 - **TOML section headers** (`keyword`) rely on the parser capturing table names as `@type`; where it captures them as properties they are `text`.
+- **File-type icons** (mini.icons) have nine hue groups and the palette has six hues. Orange takes `yellow_text`, and the green group takes `cyan`, so green stays with functions and added lines (SPEC R6).
 - **Rainbow levels** (6.8) are not set. Neovim has no built-in bracket pair colouring.
 - **The lualine mode section** is `home` in every mode (SPEC R3). The mode is told by its name, not by a change of hue.
 - **Cursor colour** applies where the terminal lets Neovim set it (`guicursor` with the `Cursor` group). Otherwise the terminal's own cursor colour is used; the Ghostty port sets it to the seed.

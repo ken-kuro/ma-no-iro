@@ -460,5 +460,228 @@ return function(tokens)
   g.WhichKeyBorder = { fg = c.overlay, bg = c.surface }
   g.WhichKeyTitle = { fg = c.home, bg = c.surface, bold = true }
 
+  -- snacks.nvim: picker, explorer, dashboard, indent guides, notifier, input.
+  g.SnacksNormal = { fg = c.text, bg = c.surface }
+  g.SnacksBackdrop = { bg = c.mantle }
+  g.SnacksPicker = { fg = c.text, bg = c.surface }
+  g.SnacksPickerBorder = { fg = c.overlay, bg = c.surface }
+  g.SnacksPickerTitle = { fg = c.home, bg = c.surface, bold = true }
+  g.SnacksPickerPrompt = { fg = c.home }
+  g.SnacksPickerMatch = { fg = c.home, bold = true }
+  g.SnacksPickerListCursorLine = { bg = c.hl_high }
+  g.SnacksPickerPreviewCursorLine = { bg = c.hl_low }
+  g.SnacksPickerDir = { fg = c.muted }
+  g.SnacksPickerPathHidden = { fg = c.muted }
+  g.SnacksPickerPathIgnored = { fg = c.dim }
+  g.SnacksPickerTotals = { fg = c.muted }
+  g.SnacksPickerBufFlags = { fg = c.muted }
+  g.SnacksPickerKeymapRhs = { fg = c.muted }
+  g.SnacksPickerSelected = { fg = c.home }
+  g.SnacksPickerToggle = { fg = c.subtle, bg = c.surface }
+  g.SnacksPickerGitStatusAdded = { fg = c.func }
+  g.SnacksPickerGitStatusUntracked = { fg = c.func }
+  g.SnacksPickerGitStatusModified = { fg = c.blue }
+  g.SnacksPickerGitStatusStaged = { fg = c.blue }
+  g.SnacksPickerGitStatusDeleted = { fg = c.red }
+  g.SnacksPickerGitStatusUnmerged = { fg = c.red }
+  g.SnacksPickerGitStatusRenamed = { fg = c.cyan }
+  g.SnacksPickerGitStatusIgnored = { fg = c.dim }
+  g.SnacksIndent = { fg = c.overlay }
+  g.SnacksIndentScope = { fg = c.dim }
+  g.SnacksIndentChunk = { fg = c.dim }
+  g.SnacksDashboardHeader = { fg = c.home }
+  g.SnacksDashboardIcon = { fg = c.home }
+  g.SnacksDashboardKey = { fg = c.home }
+  g.SnacksDashboardDesc = { fg = c.text }
+  g.SnacksDashboardTitle = { fg = c.keyword, bold = true }
+  g.SnacksDashboardFooter = { fg = c.muted }
+  g.SnacksDashboardSpecial = { fg = c.special }
+  g.SnacksDashboardDir = { fg = c.muted }
+  g.SnacksDashboardFile = { fg = c.text }
+  g.SnacksInputNormal = { fg = c.text, bg = c.surface }
+  g.SnacksInputBorder = { fg = c.overlay, bg = c.surface }
+  g.SnacksInputTitle = { fg = c.home, bg = c.surface, bold = true }
+  g.SnacksInputIcon = { fg = c.home }
+  g.SnacksNotifierInfo = { fg = c.text, bg = c.surface }
+  g.SnacksNotifierWarn = { fg = c.text, bg = c.surface }
+  g.SnacksNotifierError = { fg = c.text, bg = c.surface }
+  g.SnacksNotifierDebug = { fg = c.subtle, bg = c.surface }
+  g.SnacksNotifierTrace = { fg = c.subtle, bg = c.surface }
+  g.SnacksNotifierBorderInfo = { fg = c.blue, bg = c.surface }
+  g.SnacksNotifierBorderWarn = { fg = c.yellow, bg = c.surface }
+  g.SnacksNotifierBorderError = { fg = c.red, bg = c.surface }
+  g.SnacksNotifierBorderDebug = { fg = c.overlay, bg = c.surface }
+  g.SnacksNotifierBorderTrace = { fg = c.overlay, bg = c.surface }
+  g.SnacksNotifierTitleInfo = { fg = c.blue, bg = c.surface }
+  g.SnacksNotifierTitleWarn = { fg = c.yellow_text, bg = c.surface }
+  g.SnacksNotifierTitleError = { fg = c.red, bg = c.surface }
+  g.SnacksNotifierIconInfo = { fg = c.blue }
+  g.SnacksNotifierIconWarn = { fg = c.yellow }
+  g.SnacksNotifierIconError = { fg = c.red }
+
+  -- flash.nvim: the label is the point of attention, so it is the seed.
+  g.FlashBackdrop = { fg = c.muted }
+  g.FlashMatch = { bg = c.search }
+  g.FlashCurrent = { bg = c.search_current }
+  g.FlashLabel = { fg = c.base, bg = c.seed, bold = true }
+  g.FlashPrompt = { fg = c.text, bg = c.surface }
+  g.FlashPromptIcon = { fg = c.home }
+
+  -- noice.nvim
+  g.NoiceCmdline = { fg = c.text, bg = c.mantle }
+  g.NoiceCmdlinePopup = { fg = c.text, bg = c.surface }
+  g.NoiceCmdlinePopupBorder = { fg = c.overlay, bg = c.surface }
+  g.NoiceCmdlinePopupTitle = { fg = c.home, bg = c.surface, bold = true }
+  g.NoiceCmdlineIcon = { fg = c.home }
+  g.NoiceCmdlineIconSearch = { fg = c.yellow }
+  g.NoiceCmdlinePopupBorderSearch = { fg = c.overlay, bg = c.surface }
+  g.NoiceConfirm = { fg = c.text, bg = c.surface }
+  g.NoiceConfirmBorder = { fg = c.overlay, bg = c.surface }
+  g.NoicePopup = { fg = c.text, bg = c.surface }
+  g.NoicePopupBorder = { fg = c.overlay, bg = c.surface }
+  g.NoicePopupmenu = { fg = c.text, bg = c.surface }
+  g.NoicePopupmenuBorder = { fg = c.overlay, bg = c.surface }
+  g.NoicePopupmenuSelected = { fg = c.text, bg = c.hl_high }
+  g.NoicePopupmenuMatch = { fg = c.home, bold = true }
+  g.NoiceMini = { fg = c.subtle, bg = c.mantle }
+  g.NoiceVirtualText = { fg = c.muted }
+  g.NoiceFormatProgressDone = { fg = c.on_accent, bg = c.home }
+  g.NoiceFormatProgressTodo = { fg = c.muted, bg = c.surface }
+  g.NoiceLspProgressTitle = { fg = c.muted }
+  g.NoiceLspProgressClient = { fg = c.subtle }
+  g.NoiceLspProgressSpinner = { fg = c.home }
+
+  -- bufferline.nvim: the tab strip. Active tab on base, the rest on mantle.
+  local tab = { fg = c.muted, bg = c.mantle }
+  local tab_visible = { fg = c.subtle, bg = c.mantle }
+  local tab_selected = { fg = c.text, bg = c.base }
+  g.BufferLineFill = { bg = c.mantle }
+  g.BufferLineBackground = tab
+  g.BufferLineBufferVisible = tab_visible
+  g.BufferLineBufferSelected = { fg = c.text, bg = c.base, bold = true }
+  g.BufferLineTab = tab
+  g.BufferLineTabSelected = tab_selected
+  g.BufferLineTabClose = tab
+  g.BufferLineTabSeparator = { fg = c.mantle, bg = c.mantle }
+  g.BufferLineTabSeparatorSelected = { fg = c.mantle, bg = c.base }
+  g.BufferLineSeparator = { fg = c.mantle, bg = c.mantle }
+  g.BufferLineSeparatorVisible = { fg = c.mantle, bg = c.mantle }
+  g.BufferLineSeparatorSelected = { fg = c.mantle, bg = c.base }
+  g.BufferLineIndicatorVisible = { fg = c.mantle, bg = c.mantle }
+  g.BufferLineIndicatorSelected = { fg = c.home, bg = c.base }
+  g.BufferLineCloseButton = tab
+  g.BufferLineCloseButtonVisible = tab_visible
+  g.BufferLineCloseButtonSelected = tab_selected
+  g.BufferLineModified = { fg = c.blue, bg = c.mantle }
+  g.BufferLineModifiedVisible = { fg = c.blue, bg = c.mantle }
+  g.BufferLineModifiedSelected = { fg = c.blue, bg = c.base }
+  g.BufferLineNumbers = tab
+  g.BufferLineNumbersVisible = tab_visible
+  g.BufferLineNumbersSelected = tab_selected
+  g.BufferLineDuplicate = { fg = c.dim, bg = c.mantle }
+  g.BufferLineDuplicateVisible = { fg = c.muted, bg = c.mantle }
+  g.BufferLineDuplicateSelected = { fg = c.muted, bg = c.base }
+  g.BufferLinePick = { fg = c.seed, bg = c.mantle, bold = true }
+  g.BufferLinePickVisible = { fg = c.seed, bg = c.mantle, bold = true }
+  g.BufferLinePickSelected = { fg = c.seed, bg = c.base, bold = true }
+  g.BufferLineTruncMarker = { fg = c.dim, bg = c.mantle }
+  g.BufferLineOffsetSeparator = { fg = c.overlay, bg = c.mantle }
+  for level, colour in pairs({ Error = c.red, Warning = c.yellow_text, Info = c.blue, Hint = c.cyan }) do
+    g["BufferLine" .. level] = { fg = colour, bg = c.mantle }
+    g["BufferLine" .. level .. "Visible"] = { fg = colour, bg = c.mantle }
+    g["BufferLine" .. level .. "Selected"] = { fg = colour, bg = c.base, bold = true }
+    g["BufferLine" .. level .. "Diagnostic"] = { fg = colour, bg = c.mantle }
+    g["BufferLine" .. level .. "DiagnosticVisible"] = { fg = colour, bg = c.mantle }
+    g["BufferLine" .. level .. "DiagnosticSelected"] = { fg = colour, bg = c.base }
+  end
+
+  -- mini.icons: file-type icons, one hue per group. Orange has no colour in
+  -- the palette and takes yellow; green stays with functions and additions,
+  -- so the "green" icon group is cyan.
+  g.MiniIconsAzure = { fg = c.blue }
+  g.MiniIconsBlue = { fg = c.blue }
+  g.MiniIconsCyan = { fg = c.cyan }
+  g.MiniIconsGreen = { fg = c.cyan }
+  g.MiniIconsGrey = { fg = c.subtle }
+  g.MiniIconsOrange = { fg = c.yellow_text }
+  g.MiniIconsPurple = { fg = c.keyword }
+  g.MiniIconsRed = { fg = c.red }
+  g.MiniIconsYellow = { fg = c.yellow_text }
+
+  -- trouble.nvim
+  g.TroubleNormal = { fg = c.text, bg = c.mantle }
+  g.TroubleNormalNC = { fg = c.text, bg = c.mantle }
+  g.TroubleText = { fg = c.text }
+  g.TroubleCount = { fg = c.on_accent, bg = c.home }
+  g.TroubleIndent = { fg = c.overlay }
+  g.TroublePos = { fg = c.muted }
+  g.TroubleSource = { fg = c.muted }
+  g.TroubleCode = { fg = c.muted }
+  g.TroubleFilename = { fg = c.text }
+  g.TroubleDirectory = { fg = c.blue }
+
+  -- todo-comments.nvim: a keyword in a comment is a signal, not code.
+  g.TodoFgTODO = { fg = c.blue }
+  g.TodoFgNOTE = { fg = c.cyan }
+  g.TodoFgHACK = { fg = c.yellow_text }
+  g.TodoFgWARN = { fg = c.yellow_text }
+  g.TodoFgPERF = { fg = c.subtle }
+  g.TodoFgTEST = { fg = c.subtle }
+  g.TodoFgFIX = { fg = c.red }
+  g.TodoBgTODO = { fg = c.base, bg = c.blue, bold = true }
+  g.TodoBgNOTE = { fg = c.base, bg = c.cyan, bold = true }
+  g.TodoBgHACK = { fg = c.base, bg = c.yellow, bold = true }
+  g.TodoBgWARN = { fg = c.base, bg = c.yellow, bold = true }
+  g.TodoBgPERF = { fg = c.base, bg = c.subtle, bold = true }
+  g.TodoBgTEST = { fg = c.base, bg = c.subtle, bold = true }
+  g.TodoBgFIX = { fg = c.base, bg = c.red, bold = true }
+  g.TodoSignTODO = { fg = c.blue }
+  g.TodoSignNOTE = { fg = c.cyan }
+  g.TodoSignHACK = { fg = c.yellow }
+  g.TodoSignWARN = { fg = c.yellow }
+  g.TodoSignPERF = { fg = c.subtle }
+  g.TodoSignTEST = { fg = c.subtle }
+  g.TodoSignFIX = { fg = c.red }
+
+  -- lazy.nvim and mason.nvim windows
+  g.LazyNormal = { fg = c.text, bg = c.surface }
+  g.LazyH1 = { fg = c.on_accent, bg = c.home, bold = true }
+  g.LazyH2 = { fg = c.keyword, bold = true }
+  g.LazyButton = { fg = c.text, bg = c.hl_med }
+  g.LazyButtonActive = { fg = c.on_accent, bg = c.home, bold = true }
+  g.LazySpecial = { fg = c.home }
+  g.LazyProgressDone = { fg = c.home }
+  g.LazyProgressTodo = { fg = c.overlay }
+  g.LazyComment = { fg = c.muted }
+  g.LazyDimmed = { fg = c.muted }
+  g.LazyProp = { fg = c.subtle }
+  g.LazyReasonPlugin = { fg = c.keyword }
+  g.LazyReasonEvent = { fg = c.yellow_text }
+  g.LazyReasonKeys = { fg = c.special }
+  g.LazyReasonCmd = { fg = c.func }
+  g.LazyReasonFt = { fg = c.type }
+  g.LazyReasonStart = { fg = c.blue }
+  g.LazyReasonSource = { fg = c.cyan }
+  g.LazyReasonRequire = { fg = c.subtle }
+  g.LazyReasonImport = { fg = c.subtle }
+  g.LazyReasonRuntime = { fg = c.subtle }
+  g.MasonNormal = { fg = c.text, bg = c.surface }
+  g.MasonHeader = { fg = c.on_accent, bg = c.home, bold = true }
+  g.MasonHeaderSecondary = { fg = c.on_accent, bg = c.home, bold = true }
+  g.MasonHighlight = { fg = c.home }
+  g.MasonHighlightBlock = { fg = c.on_accent, bg = c.home }
+  g.MasonHighlightBlockBold = { fg = c.on_accent, bg = c.home, bold = true }
+  g.MasonHighlightSecondary = { fg = c.blue }
+  g.MasonMuted = { fg = c.muted }
+  g.MasonMutedBlock = { fg = c.subtle, bg = c.hl_med }
+  g.MasonMutedBlockBold = { fg = c.subtle, bg = c.hl_med, bold = true }
+  g.MasonError = { fg = c.red }
+  g.MasonWarning = { fg = c.yellow_text }
+
+  -- treesitter-context
+  g.TreesitterContext = { bg = c.hl_low }
+  g.TreesitterContextLineNumber = { fg = c.muted, bg = c.hl_low }
+  g.TreesitterContextBottom = { underline = true, sp = c.overlay }
+
   return g
 end
