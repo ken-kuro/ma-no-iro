@@ -17,7 +17,13 @@ If a request conflicts with `SPEC.md`, say so and ask before doing it.
 python3 tools/derive.py            # summary and accessibility report
 python3 tools/derive.py --write    # regenerate palette.json and every generated region
 python3 tools/derive.py --check    # must pass before any commit that touches colour
+
+python3 tools/build.py             # regenerate every port from palette.json (needs Jinja2; or `uv run tools/build.py`)
+python3 tools/build.py vscode      # one port
+python3 tools/build.py --check     # must pass before any commit that touches ports/ or the palette
 ```
+
+Each port is `ports/<target>/` with a `port.json`, templates and its generated output committed. `tools/build.py` fails on a literal hex colour in a template and on any hex under `ports/` that is not in `palette.json`. After `derive.py --write`, run `build.py` too.
 
 This repository is the base for the Ma no Iro design system, which reads tokens from `palette.json` by name. Any change to a token value, a token name or the ANSI map bumps `VERSION` in `tools/derive.py` and gets a `CHANGELOG.md` entry listing old → new hex.
 
@@ -45,12 +51,13 @@ CHANGELOG.md            what changed per palette version, old → new hex
 SPEC.md                 specification
 tools/derive.py         derivation and policy check
 tools/cie1931.py        CIE 1931 standard observer, 1 nm
+tools/build.py          port generator: palette.json through templates
 samples/                files every port is checked against
 docs/story.md           long-form explanation: the four exchanges
 docs/showcase.html      the story as a scene-by-scene page
 briefs/                 briefs for Claude Design and Claude Code
 design/                 the design system, built on palette.json (to be built)
-ports/<target>/         one directory per port (to be built)
+ports/<target>/         one directory per port: ghostty, nvim, vscode so far
 site/                   the website (to be built)
 ```
 

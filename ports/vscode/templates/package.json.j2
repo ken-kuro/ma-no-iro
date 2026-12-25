@@ -1,0 +1,47 @@
+{
+  "name": "{{ palette.slug }}",
+  "displayName": "{{ palette.name }}",
+  "description": "{{ palette.jp }} {{ palette.name }}: eight colours in four complementary pairs around one grey. Two flavors, Kuromurasaki (night) and Byakuroku (day).",
+  "version": "{{ palette.version }}",
+  "publisher": "{{ palette.slug }}",
+  "license": "MIT",
+  "homepage": "https://github.com/ken-kuro/ma-no-iro/tree/main/ports/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ken-kuro/ma-no-iro.git",
+    "directory": "ports/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ken-kuro/ma-no-iro/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color theme",
+    "dark",
+    "light",
+    "ma-no-iro",
+    "accessible"
+  ],
+  "galleryBanner": {
+    "color": "{{ flavors[0].c.mantle }}",
+    "theme": "dark"
+  },
+  "contributes": {
+    "themes": [
+{% for fl in flavors %}
+      {
+        "id": "{{ fl.id }}",
+        "label": "{{ fl.name }}",
+        "uiTheme": "{{ 'vs-dark' if fl.appearance == 'dark' else 'vs' }}",
+        "path": "./themes/{{ fl.id }}-color-theme.json"
+      }{{ "," if not loop.last }}
+{% endfor %}
+    ]
+  }
+}
