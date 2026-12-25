@@ -13,7 +13,7 @@ Most ports follow the system's light and dark by themselves. A few apps take one
 
 For each app, `ma-switch` keeps one extra theme file beside the two flavors, named `ma-no-iro`, and overwrites it with the flavor for the current appearance. You pick that theme in the app once. After that only the file changes, and no setting is edited.
 
-It is one Python file with no dependencies. It runs, copies at most a few small files and exits, so nothing stays in memory. It does not watch anything itself: your system already knows when the appearance changes, and calls it.
+It is a shell script, so there is nothing to install: `ma-switch` for macOS and Linux (POSIX `sh`), and `ma-switch.ps1` for Windows (the PowerShell that ships with Windows). A run copies at most a few small files and exits.
 
 It only touches an app where both flavor files are already installed.
 
@@ -31,33 +31,60 @@ ma-switch status       # show what it would touch, change nothing
 3. Pick that theme in each app:
    - **Claude Code**: `/theme`, then **Ma no Iro**.
    - **Codex CLI**: `/theme`, then `ma-no-iro`; or set `theme = "ma-no-iro"` under `[tui]` in `~/.codex/config.toml`.
-4. Have your system call it, as below.
+4. Have something call it when the appearance changes, as below.
 
-### macOS
+What calls it differs by system, because only macOS has a built-in way to run a command on a change.
+
+### macOS: built in
 
 ```sh
 switch/ma-switch install
 ```
 
-This adds a launchd agent, `~/Library/LaunchAgents/ma-no-iro.switch.plist`, that runs `ma-switch` at login and whenever the system's global preferences change, which includes the appearance. launchd is already running, so there is no extra background process. `switch/ma-switch uninstall` removes it.
+This adds a launchd agent, `~/Library/LaunchAgents/ma-no-iro.switch.plist`, that runs `ma-switch` at login and whenever the system's global preferences change, which includes the appearance. launchd is part of macOS and already running, so nothing of ours stays in memory. `switch/ma-switch uninstall` removes it.
 
 The agent runs the script from where it is now. If you move the repository, run `install` again.
 
-### Linux
+### Linux: a small listener
 
-With [darkman](https://darkman.whynothugo.nl), which calls its scripts with `light` or `dark`:
+Linux desktops announce an appearance change on D-Bus but have no built-in way to run a command when it happens, so something has to listen. Two ways; neither is tested yet.
+
+**Without another tool.** `ma-switch watch` listens itself, using `gdbus`, which GNOME, KDE and most desktops already have. It sleeps until the desktop announces a change. Run it as a user service:
+
+```ini
+# ~/.config/systemd/user/ma-switch.service
+[Unit]
+Description=Ma no Iro: follow light and dark
+
+[Service]
+ExecStart=/path/to/ma-no-iro/switch/ma-switch watch
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+```sh
+systemctl --user enable --now ma-switch.service
+```
+
+**With a switcher you already use.** [darkman](https://darkman.whynothugo.nl) and Yin-Yang are separate apps that do the listening and scheduling. darkman calls its scripts with `light` or `dark`, which `ma-switch` accepts as is:
 
 ```sh
 mkdir -p ~/.local/share/darkman
 ln -s "$PWD/switch/ma-switch" ~/.local/share/darkman/ma-switch
 ```
 
-Yin-Yang and the GNOME and KDE schedulers can run a command on each change too; give them `ma-switch light` and `ma-switch dark`. Not tested on Linux yet.
+### Windows: a scheduled task or a switcher
 
-### Windows
+Windows has no built-in way to run a command when the app mode changes. Run this from whatever changes your appearance: a switcher that can run a script on each change, or two Task Scheduler tasks at your light and dark hours.
 
-Run `python switch\ma-switch` from whatever changes your appearance: a tool that can run a script on each switch, or two scheduled tasks at your light and dark hours. With no argument it reads the current app mode from the registry. Not tested on Windows yet.
+```
+powershell -ExecutionPolicy Bypass -File switch\ma-switch.ps1
+```
+
+With no argument it reads the current app mode from the registry. Not tested yet.
 
 ## Adding an app
 
-An app fits if its theme is a file on disk that it reads by name. Add one line to `targets()` in `ma-switch`: the app's theme directory, the file extension, and how to make the active file.
+An app fits if its theme is a file on disk that it reads by name. Add one line to `switch()` in `ma-switch`, and the same in `ma-switch.ps1`: the app's theme directory and the file extension.

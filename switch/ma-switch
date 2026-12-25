@@ -1,169 +1,141 @@
-#!/usr/bin/env python3
-"""
-ma-switch: keep Ma no Iro (間の色) in step with the system's light and dark.
+#!/bin/sh
+# ma-switch: keep Ma no Iro (間の色) in step with the system's light and dark.
+#
+# Some apps take one fixed theme and cannot follow the system appearance. For
+# each of them ma-switch keeps one extra theme file, the "active" one, and
+# overwrites it with Byakuroku (day) or Kuromurasaki (night). You pick that
+# theme in the app once; after that only the file changes.
+#
+#   ma-switch              follow the system appearance
+#   ma-switch light        Byakuroku
+#   ma-switch dark         Kuromurasaki
+#   ma-switch status       show what it would touch, change nothing
+#   ma-switch install      macOS: run on every appearance change (launchd)
+#   ma-switch uninstall    macOS: remove that
+#   ma-switch watch        Linux: wait for appearance changes (for a service)
+#
+# It only touches an app where both flavor files are already installed, and it
+# writes only the active file. No settings are edited.
+#
+# POSIX sh, for macOS and Linux. Windows has ma-switch.ps1. See README.md.
 
-Some apps take one fixed theme and cannot follow the system appearance. For
-each of them ma-switch keeps one extra theme file, the "active" one, and
-overwrites it with Byakuroku (day) or Kuromurasaki (night). You pick that
-theme in the app once; after that only the file changes.
+LABEL=ma-no-iro.switch
+AGENT="$HOME/Library/LaunchAgents/$LABEL.plist"
+PORTAL="--session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop"
 
-    ma-switch              follow the system appearance
-    ma-switch light        Byakuroku
-    ma-switch dark         Kuromurasaki
-    ma-switch status       show what it would touch, change nothing
-    ma-switch install      macOS: run on every appearance change (launchd)
-    ma-switch uninstall    macOS: remove that
+# The system appearance: prints light or dark. Light when it cannot tell.
+system_mode() {
+    case "$(uname -s)" in
+    Darwin)
+        case "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" in
+        *Dark*) echo dark ;; *) echo light ;;
+        esac
+        return ;;
+    esac
+    # Linux and other desktops: the settings portal first (1 means dark).
+    out=$(gdbus call $PORTAL --method org.freedesktop.portal.Settings.Read \
+        org.freedesktop.appearance color-scheme 2>/dev/null) ||
+    out=$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null) ||
+    out=$(darkman get 2>/dev/null)
+    case "$out" in
+    *"uint32 1"*|*dark*) echo dark ;; *) echo light ;;
+    esac
+}
 
-It runs once and exits; nothing stays in memory. The system's own machinery
-calls it when the appearance changes: launchd on macOS, darkman on Linux, a
-scheduled task on Windows. switch/README.md has the steps for each.
+# one <app> <themes dir> <extension> <mode> <dry>
+one() {
+    app=$1 dir=$2 ext=$3 mode=$4 dry=$5
+    light="$dir/ma-no-iro-byakuroku$ext"
+    dark="$dir/ma-no-iro-kuromurasaki$ext"
+    # Leave an app alone unless both flavors are installed.
+    [ -f "$light" ] && [ -f "$dark" ] || return 0
+    if [ "$mode" = dark ]; then src=$dark flavor=kuromurasaki; else src=$light flavor=byakuroku; fi
+    active="$dir/ma-no-iro$ext"
+    tmp="$active.tmp"
+    if [ "$app" = "Claude Code" ]; then
+        # The display name tells the active theme apart in /theme.
+        sed 's/"name": "Ma no Iro [A-Za-z]*"/"name": "Ma no Iro"/' "$src" >"$tmp"
+    else
+        cp "$src" "$tmp"
+    fi
+    if cmp -s "$tmp" "$active"; then
+        rm -f "$tmp"
+        [ -z "$dry" ] || printf '%-12s %s  is %s\n' "$app" "$active" "$flavor"
+    elif [ -n "$dry" ]; then
+        rm -f "$tmp"
+        printf '%-12s %s  would become %s\n' "$app" "$active" "$flavor"
+    else
+        # Renamed into place in one step, so a watching app never reads half a file.
+        mv -f "$tmp" "$active"
+        printf '%-12s %s -> %s\n' "$app" "$active" "$flavor"
+    fi
+}
 
-It only touches an app where both flavor files are already installed, and it
-writes only the active file. No settings are edited.
+# To add an app, add a line here: its theme directory and file extension.
+switch() {
+    for dir in "$HOME"/.claude*/themes; do
+        one "Claude Code" "$dir" .json "$1" "$2"
+    done
+    case "$CLAUDE_CONFIG_DIR" in
+    ""|"$HOME"/.claude*) ;;
+    *) one "Claude Code" "$CLAUDE_CONFIG_DIR/themes" .json "$1" "$2" ;;
+    esac
+    one "Codex CLI" "${CODEX_HOME:-$HOME/.codex}/themes" .tmTheme "$1" "$2"
+}
 
-Pure Python 3.8+, no dependencies.
-"""
-import glob
-import json
-import os
-import subprocess
-import sys
-
-HOME = os.path.expanduser("~")
-FLAVOR = {"light": "byakuroku", "dark": "kuromurasaki"}
-LABEL = "ma-no-iro.switch"
-AGENT = os.path.join(HOME, "Library", "LaunchAgents", LABEL + ".plist")
-
-
-def claude_code(src):
-    """The display name tells the active theme apart in /theme."""
-    with open(src, encoding="utf-8") as f:
-        theme = json.load(f)
-    theme["name"] = "Ma no Iro"
-    return (json.dumps(theme, indent=2) + "\n").encode("utf-8")
-
-
-def verbatim(src):
-    with open(src, "rb") as f:
-        return f.read()
-
-
-def targets():
-    """(app, directory, file extension, how to make the active file)."""
-    found = []
-    dirs = set(glob.glob(os.path.join(HOME, ".claude*", "themes")))
-    if os.environ.get("CLAUDE_CONFIG_DIR"):
-        dirs.add(os.path.join(os.environ["CLAUDE_CONFIG_DIR"], "themes"))
-    for d in sorted(dirs):
-        found.append(("Claude Code", d, ".json", claude_code))
-    codex = os.environ.get("CODEX_HOME") or os.path.join(HOME, ".codex")
-    found.append(("Codex CLI", os.path.join(codex, "themes"), ".tmTheme", verbatim))
-    return found
-
-
-def system_mode():
-    """The system appearance, 'light' or 'dark'. Light when it cannot tell."""
-    try:
-        if sys.platform == "darwin":
-            r = subprocess.run(["defaults", "read", "-g", "AppleInterfaceStyle"],
-                               capture_output=True, text=True)
-            return "dark" if "Dark" in r.stdout else "light"
-        if sys.platform == "win32":
-            import winreg
-            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER,
-                                 r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize")
-            return "light" if winreg.QueryValueEx(key, "AppsUseLightTheme")[0] else "dark"
-        for cmd in (["darkman", "get"],
-                    ["gsettings", "get", "org.gnome.desktop.interface", "color-scheme"]):
-            try:
-                out = subprocess.run(cmd, capture_output=True, text=True).stdout
-            except OSError:
-                continue
-            if out.strip():
-                return "dark" if "dark" in out else "light"
-    except Exception:
-        pass
-    return "light"
-
-
-def switch(mode, dry=False):
-    flavor = FLAVOR[mode]
-    for app, d, ext, make in targets():
-        sources = {m: os.path.join(d, "ma-no-iro-%s%s" % (f, ext)) for m, f in FLAVOR.items()}
-        if not all(os.path.isfile(p) for p in sources.values()):
-            continue  # this app has no Ma no Iro installed; leave it alone
-        active = os.path.join(d, "ma-no-iro" + ext)
-        data = make(sources[mode])
-        same = os.path.isfile(active) and verbatim(active) == data
-        where = active.replace(HOME, "~", 1)
-        if dry:
-            print("%-12s %s  %s" % (app, where, "is " + flavor if same else "would become " + flavor))
-            continue
-        if same:
-            continue
-        tmp = active + ".tmp"
-        with open(tmp, "wb") as f:
-            f.write(data)
-        os.replace(tmp, active)  # in one step, so a watching app never reads half a file
-        print("%-12s %s -> %s" % (app, where, flavor))
-
-
-def install():
-    if sys.platform != "darwin":
-        sys.exit("ma-switch install is for macOS. See switch/README.md for Linux and Windows.")
-    me = os.path.realpath(__file__)
-    prefs = os.path.join(HOME, "Library", "Preferences", ".GlobalPreferences.plist")
-    plist = """<?xml version="1.0" encoding="UTF-8"?>
+install() {
+    [ "$(uname -s)" = Darwin ] || { echo "ma-switch install is for macOS. See README.md for Linux." >&2; exit 1; }
+    me="$(cd "$(dirname "$0")" && pwd -P)/$(basename "$0")"
+    mkdir -p "$(dirname "$AGENT")"
+    cat >"$AGENT" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>Label</key><string>%s</string>
+  <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
-  <array><string>/usr/bin/python3</string><string>%s</string></array>
+  <array><string>/bin/sh</string><string>$me</string></array>
   <key>WatchPaths</key>
-  <array><string>%s</string></array>
+  <array><string>$HOME/Library/Preferences/.GlobalPreferences.plist</string></array>
   <key>RunAtLoad</key><true/>
 </dict>
 </plist>
-""" % (LABEL, me, prefs)
-    os.makedirs(os.path.dirname(AGENT), exist_ok=True)
-    with open(AGENT, "w", encoding="utf-8") as f:
-        f.write(plist)
-    domain = "gui/%d" % os.getuid()
-    subprocess.run(["launchctl", "bootout", domain, AGENT], capture_output=True)
-    r = subprocess.run(["launchctl", "bootstrap", domain, AGENT], capture_output=True, text=True)
-    if r.returncode:
-        sys.exit("launchctl: " + r.stderr.strip())
-    print("installed %s\nit runs %s\nkeep that file where it is, or run install again after moving it"
-          % (AGENT.replace(HOME, "~", 1), me))
+PLIST
+    launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null
+    launchctl bootstrap "gui/$(id -u)" "$AGENT" || exit 1
+    echo "installed $AGENT"
+    echo "it runs $me"
+    echo "keep that file where it is, or run install again after moving it"
+}
 
+uninstall() {
+    launchctl bootout "gui/$(id -u)" "$AGENT" 2>/dev/null
+    rm -f "$AGENT"
+    echo "removed $AGENT"
+}
 
-def uninstall():
-    subprocess.run(["launchctl", "bootout", "gui/%d" % os.getuid(), AGENT], capture_output=True)
-    if os.path.isfile(AGENT):
-        os.remove(AGENT)
-    print("removed %s" % AGENT.replace(HOME, "~", 1))
+# Linux: the settings portal announces appearance changes on D-Bus. This waits
+# for them, asleep in between, and switches on each one.
+watch() {
+    command -v gdbus >/dev/null || { echo "ma-switch watch needs gdbus (part of GLib)." >&2; exit 1; }
+    switch "$(system_mode)"
+    gdbus monitor $PORTAL | while read -r line; do
+        case "$line" in
+        *SettingChanged*color-scheme*) switch "$(system_mode)" ;;
+        esac
+    done
+}
 
-
-def main():
-    arg = sys.argv[1] if len(sys.argv) > 1 else "auto"
-    if arg in ("-h", "--help", "help"):
-        print(__doc__.strip())
-    elif arg == "install":
-        install()
-    elif arg == "uninstall":
-        uninstall()
-    elif arg == "status":
-        mode = system_mode()
-        print("system appearance: %s -> %s" % (mode, FLAVOR[mode]))
-        switch(mode, dry=True)
-    elif arg in ("light", "dark"):
-        switch(arg)
-    elif arg == "auto":
-        switch(system_mode())
-    else:
-        sys.exit("usage: ma-switch [light|dark|status|install|uninstall]")
-
-
-if __name__ == "__main__":
-    main()
+case "${1:-auto}" in
+auto) switch "$(system_mode)" ;;
+light|dark) switch "$1" ;;
+status)
+    mode=$(system_mode)
+    echo "system appearance: $mode"
+    switch "$mode" dry ;;
+install) install ;;
+uninstall) uninstall ;;
+watch) watch ;;
+-h|--help|help) sed -n '2,/^$/s/^# \{0,1\}//p' "$0" ;;
+*) echo "usage: ma-switch [light|dark|status|install|uninstall|watch]" >&2; exit 2 ;;
+esac
