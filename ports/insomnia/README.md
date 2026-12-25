@@ -6,6 +6,8 @@ This directory is an Insomnia plugin. `package.json` and `main.js` are generated
 
 Install: see [INSTALL.md](INSTALL.md).
 
+Insomnia has a light slot and a dark slot and can follow the system appearance, so with Byakuroku in one and Kuromurasaki in the other it switches by itself.
+
 ## What is mapped
 
 | Insomnia | Token |
