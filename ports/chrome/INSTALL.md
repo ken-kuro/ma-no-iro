@@ -8,6 +8,8 @@ The themes are not in the Chrome Web Store yet. Load them unpacked:
 
 The theme applies at once. Chrome keeps one theme at a time, so loading the other flavor replaces it.
 
+An installed theme does not follow the system appearance. Chrome's **Device** mode switches only its own built-in colours, so to change flavor, load the other directory.
+
 To go back: Settings, Appearance, Theme, **Reset to default**.
 
 Keep the directory where it is. Chrome reads an unpacked theme from its folder each time it starts.
