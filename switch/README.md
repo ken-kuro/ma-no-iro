@@ -4,7 +4,7 @@ Most ports follow the system's light and dark by themselves. A few apps take one
 
 | App | Follows the system by itself | With ma-switch |
 | --- | --- | --- |
-| Neovim, Zed, Xcode, fish, opencode, Ghostty | yes | not needed |
+| Neovim, Zed, Xcode, fish, opencode, Ghostty, Insomnia | yes | not needed |
 | Claude Code | no | yes, in a running session |
 | Codex CLI | no | yes, from the next launch |
 | Google Chrome | no | no; see below |

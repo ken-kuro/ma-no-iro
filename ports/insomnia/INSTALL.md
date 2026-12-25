@@ -13,4 +13,6 @@
 
 2. Restart Insomnia, or use Preferences, Plugins, **Reload Plugins**.
 
-3. In Preferences, Themes, pick `Ma no Iro Kuromurasaki` or `Ma no Iro Byakuroku`. To follow the system appearance, turn on the system colour scheme option there and set Kuromurasaki as the dark theme and Byakuroku as the light one.
+3. In Preferences, Themes, turn on the option to use the system colour scheme, then set `Ma no Iro Byakuroku` as the light theme and `Ma no Iro Kuromurasaki` as the dark one. Insomnia then follows the system appearance by itself.
+
+   To keep one flavor all the time, turn that option off and pick it.

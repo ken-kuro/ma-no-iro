@@ -3,7 +3,7 @@
   "target": "insomnia",
   "homepage": "https://insomnia.rest",
   "category": "app",
-  "install": "Copy this directory to ~/Library/Application Support/Insomnia/plugins/insomnia-plugin-ma-no-iro, restart Insomnia and pick a flavor in Preferences, Themes.",
+  "install": "Copy this directory to ~/Library/Application Support/Insomnia/plugins/insomnia-plugin-ma-no-iro, restart Insomnia, then in Preferences, Themes set Byakuroku as the light theme and Kuromurasaki as the dark one to follow the system.",
   "outputs": [
     {"template": "templates/package.json.j2", "path": "package.json", "each": "once"},
     {"template": "templates/main.js.j2", "path": "main.js", "each": "once"}
